@@ -100,7 +100,7 @@ Read the draft once just for shape. These make text read as AI-written even when
    ```
    node scripts/slopcheck.mjs draft.md
    ```
-   Score bands: **15 or under: ship. 16 to 35: rewrite the flagged lines. 36 or more: start again.** Exit code is 1 when any file scores above 15, so it can sit in a pre-send hook.
+   Score bands: **15 or under: ship. 16 to 35: rewrite the flagged lines. 36 or more: start again.** Exit code is 1 when any file scores above 15, so it can sit in a pre-send hook. Copy under 250 words (a headline, an ad) is scored as if it were 250 words, so a single flag in a short ad may still say SHIP: read every flag it lists, whatever the score.
 4. **Fix flags by rewriting the whole line.** Swapping a synonym does not work: replacing "seamless" with "smooth" keeps the problem. Write what is actually on screen or in the data.
 5. **Do the structural pass** from the list above.
 6. **Read every line yourself as the reader.** Titles, tags, table headers, footers, button text and captions included. Read headlines aloud as if you were the founder talking to the client across a table.
@@ -137,7 +137,7 @@ The script was checked against four real documents before it was trusted. It had
 | Voice-over scripts for a pet brand | 0 | SHIP |
 | Shot-by-shot concept sheet for a kids' brand | 0 | SHIP |
 
-The rejected deck came back from the client with the note "bohot AI sound kr rhi h, robotic, concept smjh nai aa rha ki kya concept h" (it sounds very AI, robotic, I can't understand what the concept is). That second half matters: a low score is necessary and not enough. A concept is understandable only when someone who was not in the room could shoot it from the page.
+The rejected deck came back from the client with a note saying it sounded robotic and that the concept could not be understood. That second half matters: a low score is necessary and not enough. A concept is understandable only when someone who was not in the room could shoot it from the page.
 
 ## Worked example
 
@@ -146,7 +146,7 @@ Draft slide:
 > **Unlocking growth: it's not about spending more, it's about spending smarter**
 > Our analysis highlights that a significant portion of budget may not be driving results. Sometimes, the smallest changes make the biggest difference.
 
-slopcheck flags SEESAW, FILLER (unlocking), REPORTED (highlights), HEDGE (may), SOMETIMES and SMALLBIG. The structural pass flags a story-first body and no number.
+slopcheck flags SMALLBIG twice, SEESAW, REPORTED (highlights), FILLER (unlocking) and SOMETIMES, each with its line number, and scores the draft 84 (START AGAIN). The rewrite below scores 0 with 5 hard numbers counted. The structural pass flags a story-first body and no number.
 
 Rewrite (example numbers):
 

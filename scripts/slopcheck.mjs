@@ -104,7 +104,9 @@ function analyse(file) {
   const text = strip(raw, file);
   const lines = text.split("\n");
   const words = (text.match(/[A-Za-z']+/g) || []).length;
-  const per1k = (n) => (words ? (n * 1000) / words : 0);
+  // Short copy (a headline, an ad) is scored as if it were 250 words long, so one cliché in
+  // ten words reads 16 (rewrite), not 400.
+  const per1k = (n) => (words ? (n * 1000) / Math.max(words, 250) : 0);
 
   const hits = [];
   for (const rule of RULES) {
@@ -119,8 +121,8 @@ function analyse(file) {
   }
 
   // positive signals
-  const quotes = (text.match(/[""][^""\n]{4,120}["“”"]|"[^"\n]{4,120}"/g) || []).length;
-  const numbers = (text.match(/\b\d+(?:[.,]\d+)?\s*(?:s\b|sec|second|fps|mm|cm|kg|%|₹|\$)|\b₹\s?\d|\b\d+–\d+s\b/gi) || []).length;
+  const quotes = (text.match(/[“"][^“”"\n]{4,120}[”"]/g) || []).length;
+  const numbers = (text.match(/\b\d+(?:[.,]\d+)?\s*(?:s\b|sec|second|fps|mm|cm|kg|%|₹|\$)|(?:₹|\bRs\.?|\$)\s?\d|\b\d+–\d+s\b/gi) || []).length;
 
   // verbatim repeats
   const sents = text.split(/(?<=[.!?])\s+/).map((s) => s.trim().replace(/\s+/g, " ")).filter((s) => s.length > 35);
@@ -164,7 +166,9 @@ for (const file of files) {
     const rule = hs[0].rule;
     console.log(`  ${id}  ×${hs.length}  — ${rule.label}`);
     console.log(`     ${rule.why}`);
-    [...new Set(hs.map((h) => h.hit))].slice(0, 4).forEach((h) => console.log(`     · "${h}"`));
+    const shown = new Set();
+    hs.filter((h) => !shown.has(h.line + h.hit) && shown.add(h.line + h.hit)).slice(0, 6)
+      .forEach((h) => console.log(`     line ${h.line}: "${h.hit}"`));
     console.log("");
   }
   if (r.dupes.length) {
