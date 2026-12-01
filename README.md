@@ -33,7 +33,7 @@ It prints a score, the flagged phrases with their line numbers, and why each one
 
 ## Use with care
 
- echo "Read the rules in SKILL.md before letting Claude change a live ad account. Start with dry runs and check every change it reports.";; *) echo "Read the rules in SKILL.md and check what Claude produces before you use it.";; esac ) Example numbers are labelled as examples. Nothing here promises a result.
+Read the rules in SKILL.md and check what Claude produces before you use it. Example numbers are labelled as examples. Nothing here promises a result.
 
 ## Licence
 
